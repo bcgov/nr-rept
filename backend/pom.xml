@@ -41,8 +41,8 @@
     <maven.compiler.target>${java.version}</maven.compiler.target>
 
     <lombok.version>1.18.48</lombok.version>
-    <ojdbc.version>21.23.0.0</ojdbc.version>
-    <commons-lang3.version>3.21.0</commons-lang3.version>
+    <ojdbc.version>21.24.0.0</ojdbc.version>
+    <commons-lang3.version>3.22.0</commons-lang3.version>
     <resilience4j.version>2.4.0</resilience4j.version>
   </properties>
 
@@ -151,7 +151,7 @@
     <dependency>
       <groupId>org.wiremock</groupId>
       <artifactId>wiremock-standalone</artifactId>
-      <version>3.13.2</version>
+      <version>3.13.3</version>
       <scope>test</scope>
     </dependency>
     <!--
