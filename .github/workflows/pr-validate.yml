@@ -14,13 +14,17 @@ jobs:
   validate:
     name: Validate PR
     if: (! github.event.pull_request.draft)
+    runs-on: ubuntu-26.04
     permissions:
+      contents: read
       pull-requests: write
-    uses: bcgov/quickstart-openshift-helpers/.github/workflows/.pr-validate.yml@a11ad3d1b9288fb40757c4314a62eb86ff227931 # v1.2.1
-    with:
-      markdown_links: |
-        - [Frontend](https://${{ github.event.repository.name }}-${{ github.event.number }}.apps.silver.devops.gov.bc.ca)
-        - [Backend](https://${{ github.event.repository.name }}-${{ github.event.number }}.apps.silver.devops.gov.bc.ca/api)
+    steps:
+      - uses: bcgov/actions/pr-validate@0517d370207236f6552f6967916985c9c8f3b30d # v1.1.0
+        with:
+          markdown: |
+            ### Deployment links
+            - [Frontend](https://${{ github.event.repository.name }}-${{ github.event.number }}.apps.silver.devops.gov.bc.ca)
+            - [Backend](https://${{ github.event.repository.name }}-${{ github.event.number }}.apps.silver.devops.gov.bc.ca/api)
 
   results:
     name: Validate Results
