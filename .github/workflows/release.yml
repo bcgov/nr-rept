@@ -31,7 +31,7 @@ jobs:
       # retag that digest with the release tag before PROD deploys it.
       - name: Resolve image digest
         id: resolve
-        uses: bcgov/actions/image-tracker@091f1da89c669d36bf4899830381e5b12d2c889a # v0.11.0
+        uses: bcgov/actions/image-tracker@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
         with:
           packages: ${{ matrix.package }}
           revision: ${{ github.sha }}
@@ -81,7 +81,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - uses: bcgov/actions-openshift/sysdig-monitor@46f2614322f7ba1a5ad88a7e4e1b98569c80dcf7 # v0.6.0
+      - uses: bcgov/actions-openshift/sysdig-monitor@4f90febac02688f457ab02f1b596aa069a118280 # v0.13.0
         with:
           sysdig_api_token: ${{ secrets.SYSDIG_API_TOKEN }}
           oc_namespace: ${{ secrets.oc_namespace }}
